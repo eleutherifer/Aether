@@ -75,6 +75,7 @@ pub fn from_profile(name: &str) -> NoizeConfig {
         "off" | "none" => NoizeConfig::off(),
         "light" => NoizeConfig::light(),
         "gfw" | "aggressive" | "heavy" => NoizeConfig::gfw(),
+        "quickcdnjscloudflarecom" => NoizeConfig::quickcdnjscloudflarecom(),
         _ => NoizeConfig::firewall(),
     }
 }

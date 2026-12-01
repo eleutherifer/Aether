@@ -107,6 +107,7 @@ Before the real conversation begins, Aether sends some "junk" and random packets
 - **balanced** (default and recommended for Iran) — the sweet spot between stealth and speed.
 - **aggressive** — the heaviest. Sends the most decoy packets and obfuscation layers. For very strict networks.
 - **light** — minimal. A little obfuscation with the least overhead.
+- **quickcdnjscloudflarecom** — for Russia. QUICK packet with SNI cdnjs.cloudflare.com.
 - **off** — no obfuscation.
 
 ### The simple rule

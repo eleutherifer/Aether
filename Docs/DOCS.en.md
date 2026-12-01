@@ -195,6 +195,7 @@ reshape them so the opening exchange does not match a known pattern.
 | `light` | mild interference, lowest overhead |
 | `balanced` | default, a good starting point |
 | `aggressive` | the handshake is being fingerprinted |
+| `quickcdnjscloudflarecom` | for Russia |
 
 ```sh
 aether --noize aggressive
