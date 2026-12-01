@@ -719,7 +719,7 @@ mod tests {
         let startup = std::time::Duration::from_secs(10);
 
         for (option, sni) in [
-            (None, "www.cloudflare.com"),
+            (None, "cdnjs.cloudflare.com"),
             (Some(consts::CONNECT_SNI), consts::CONNECT_SNI),
         ] {
             match option {

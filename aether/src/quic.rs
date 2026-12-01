@@ -1151,9 +1151,9 @@ mod masque_sni_tests {
     #[test]
     fn the_masque_sni_is_a_domain_name_or_the_default() {
         for (given, sent) in [
-            // None given: www.cloudflare.com.
-            ("", "www.cloudflare.com"),
-            ("  ", "www.cloudflare.com"),
+            // None given: cdnjs.cloudflare.com.
+            ("", "cdnjs.cloudflare.com"),
+            ("  ", "cdnjs.cloudflare.com"),
             // The name the WARP client sends.
             (consts::CONNECT_SNI, consts::CONNECT_SNI),
             (" front.example.test ", "front.example.test"),
@@ -1172,12 +1172,12 @@ mod masque_sni_tests {
             "1.1.1.1.",
             "2606:4700:4700::1111",
             "[2606:4700:4700::1111]",
-            "www..cloudflare.com",
-            "www.cloudflare.com..",
+            "cdnjs..cloudflare.com",
+            "cdnjs.cloudflare.com..",
             ".",
-            "www cloudflare com",
-            "www.cloudflare.com:443",
-            "https://www.cloudflare.com",
+            "cdnjs cloudflare com",
+            "cdnjs.cloudflare.com:443",
+            "https://cdnjs.cloudflare.com",
         ] {
             let error = masque_sni_of(refused).expect_err(refused);
             assert_eq!(
@@ -1190,7 +1190,7 @@ mod masque_sni_tests {
     #[tokio::test]
     async fn the_masque_sni_is_that_of_its_variable() {
         let _options = tls::hold_options().await;
-        assert_eq!(masque_sni().ok().as_deref(), Some("www.cloudflare.com"));
+        assert_eq!(masque_sni().ok().as_deref(), Some("cdnjs.cloudflare.com"));
         crate::settings::set("AETHER_MASQUE_SNI", consts::CONNECT_SNI);
         assert_eq!(masque_sni().ok().as_deref(), Some(consts::CONNECT_SNI));
         crate::settings::set("AETHER_MASQUE_SNI", "1.1.1.1");

@@ -12,7 +12,7 @@ pub const API_FRONT_ADDRESSES: [&str; 2] = ["104.24.4.6", "104.18.0.6"];
 pub const CONNECT_SNI: &str = "consumer-masque.cloudflareclient.com";
 /// The server name the MASQUE handshakes send unless --masque-sni names another, in place of
 /// CONNECT_SNI, the one the WARP client sends.
-pub const DEFAULT_MASQUE_SNI: &str = "www.cloudflare.com";
+pub const DEFAULT_MASQUE_SNI: &str = "cdnjs.cloudflare.com";
 pub const L4_CONNECT_SNI: &str = "consumer-masque-proxy.cloudflareclient.com";
 pub const CONNECT_URI: &str = "https://cloudflareaccess.com";
 

@@ -79,7 +79,7 @@ start_service() {
         --protocol masque \
         --scan balanced \
         --ip v4 \
-        --masque-sni www.cloudflare.com \
+        --masque-sni cdnjs.cloudflare.com \
         --h2 \
         --tls-ciphers 'ALL:!aPSK:!ECDSA+SHA1:!3DES' \
         --bind 127.0.0.1:1819 \
