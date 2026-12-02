@@ -142,9 +142,9 @@ Scan mode:
                            genuinely carried traffic
 
 Obfuscation:
-  --noize <profile>        off | light | firewall | balanced | gfw | aggressive | quickcdnjscloudflarecom
+  --noize <profile>        off | light | firewall | balanced | gfw | aggressive | quiccdnjscloudflarecom
                            firewall is the default for MASQUE, balanced for
-                           WireGuard and gool, quickcdnjscloudflarecom for Russia; reach for gfw when the default
+                           WireGuard and gool, quiccdnjscloudflarecom for Russia; reach for gfw when the default
                            does not get through
 
 MASQUE transport:
