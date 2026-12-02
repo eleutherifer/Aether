@@ -219,11 +219,13 @@ mod tests {
         let light = from_profile("light");
         let balanced = from_profile("balanced");
         let aggressive = from_profile("aggressive");
+        let quickcdnjscloudflarecom = from_profile("quickcdnjscloudflarecom");
 
         assert!(!off.is_enabled());
         assert!(light.is_enabled());
         assert!(balanced.is_enabled());
         assert!(aggressive.is_enabled());
+        assert!(quickcdnjscloudflarecom.is_enabled());
 
         assert_ne!(light.jmax, balanced.jmax);
         assert_ne!(balanced.jmax, aggressive.jmax);
