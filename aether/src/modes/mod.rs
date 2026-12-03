@@ -157,7 +157,7 @@ fn team_endpoint() -> Option<SocketAddr> {
 }
 
 fn noize_profile() -> String {
-    crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "firewall".to_string())
+    crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "quiccdnjscloudflarecom".to_string())
 }
 
 fn noize_config() -> noize::NoizeConfig {
@@ -167,7 +167,7 @@ fn noize_config() -> noize::NoizeConfig {
 }
 
 fn aethernoize_config() -> aethernoize::AetherNoizeConfig {
-    let profile = crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "balanced".to_string());
+    let profile = crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "quiccdnjscloudflarecom".to_string());
     log::info!("[+] aethernoize profile: {profile}");
     aethernoize::from_profile(&profile)
 }

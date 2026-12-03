@@ -255,7 +255,7 @@ Just run it and answer the questions with a number:
 ### MASQUE on h2 for a network that has blocked UDP
 
 ```
-AETHER_PROTOCOL=masque AETHER_MASQUE_HTTP2=1 AETHER_NOIZE=firewall ./target/release/aether
+AETHER_PROTOCOL=masque AETHER_MASQUE_HTTP2=1 AETHER_NOIZE=quiccdnjscloudflarecom ./target/release/aether
 ```
 
 ### Fast WireGuard on a strict network

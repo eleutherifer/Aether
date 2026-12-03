@@ -256,7 +256,7 @@ Reconnect to it now without rescanning? [Y/n]:
 ### MASQUE روی h2، برای اینترنتی که UDP رو بسته
 
 ```
-AETHER_PROTOCOL=masque AETHER_MASQUE_HTTP2=1 AETHER_NOIZE=firewall ./target/release/aether
+AETHER_PROTOCOL=masque AETHER_MASQUE_HTTP2=1 AETHER_NOIZE=quiccdnjscloudflarecom ./target/release/aether
 ```
 
 ### WireGuard سریع، برای اینترنت سخت‌گیر

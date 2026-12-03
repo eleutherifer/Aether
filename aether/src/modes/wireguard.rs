@@ -91,7 +91,7 @@ fn wg_keepalive_secs() -> u16 {
 }
 
 fn wg_profile_candidates() -> Vec<(String, aethernoize::AetherNoizeConfig)> {
-    let primary = crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "balanced".to_string());
+    let primary = crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "quiccdnjscloudflarecom".to_string());
     log::info!("[+] aethernoize primary profile: {primary}");
 
     let mut names = vec![primary.clone()];
