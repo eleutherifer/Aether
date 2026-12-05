@@ -108,7 +108,7 @@ impl AetherNoizeConfig {
             i3: None,
             i4: None,
             i5: None,
-            jc: 4,
+            jc: 16,
             jc_before_hs: 2,
             jc_after_i1: 1,
             jc_after_hs: 1,
