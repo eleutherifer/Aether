@@ -1,0 +1,54 @@
+name: arman-sync
+
+# Once a day, looks for a new release of the upstream project
+# (CluvexStudio/Aether). When its latest release tag (v2.5.0) has no
+# arman-<tag>-1 release here yet, arman-build builds that tag's source and
+# publishes it as one. Arman VPN still pins the release it ships
+# (.github/actions/warp-engine there): nothing reaches its users until it
+# is pinned and tested there. "Run workflow" looks at once.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arman-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Look for a new release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.look.outputs.tag }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/CluvexStudio/Aether/releases/latest --jq .tag_name)
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "The latest upstream release has an unexpected tag: $tag" >&2
+            exit 1
+          fi
+          if gh release view "arman-$tag-1" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "arman-$tag-1 is already published."
+            exit 0
+          fi
+          echo "New upstream release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build and publish
+    needs: check
+    if: needs.check.outputs.tag
+    permissions:
+      contents: write
+    uses: ./.github/workflows/arman-build.yml
+    with:
+      upstream_ref: ${{ needs.check.outputs.tag }}

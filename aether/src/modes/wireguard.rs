@@ -91,12 +91,12 @@ fn wg_keepalive_secs() -> u16 {
 }
 
 fn wg_profile_candidates() -> Vec<(String, aethernoize::AetherNoizeConfig)> {
-    let primary = crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "balanced".to_string());
+    let primary = crate::settings::var("AETHER_NOIZE").unwrap_or_else(|_| "quiccdnjscloudflarecom".to_string());
     log::info!("[+] aethernoize primary profile: {primary}");
 
     let mut names = vec![primary.clone()];
     if crate::settings::var("AETHER_WG_NO_PROFILE_RETRY").is_err() {
-        for fallback in ["balanced", "aggressive", "light", "off"] {
+        for fallback in ["balanced", "aggressive", "light", "quiccdnjscloudflarecom", "off"] {
             if !names.iter().any(|n| n.eq_ignore_ascii_case(fallback)) {
                 names.push(fallback.to_string());
             }

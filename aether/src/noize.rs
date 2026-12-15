@@ -53,6 +53,18 @@ impl NoizeConfig {
         }
     }
 
+    pub fn quiccdnjscloudflarecom() -> Self {
+        Self {
+            jc_before_hs: 1,
+            jc_after_i1: 1,
+            jmin: 40,
+            jmax: 70,
+            i1: Some("<b c80000000101710000405e4f70728a144555cf8ec47e77abdd211ce67e71ec910563b78b2916aed7f7784f28e7788db5130d39cff1c6221805622f66f7278c2b8081adffb1ea74f7a2ca35a23ed8a7aa6299045804b735f5493c1c87e5435fbd5922126e9434fbc0a6>".to_string()),
+            i2: Some("<b c80000000101710000405e4f70728a144555cf8ec47e77abdd211ce67e71ec910563b78b2916aed7f7784f28e7788db5130d39cff1c6221805622f66f7278c2b8081adffb1ea74f7a2ca35a23ed8a7aa6299045804b735f5493c1c87e5435fbd5922126e9434fbc0a6>".to_string()),
+            junk_interval: Duration::from_millis(3),
+        }
+    }
+
     pub fn gfw() -> Self {
         Self {
             jc_before_hs: 2,
@@ -75,6 +87,7 @@ pub fn from_profile(name: &str) -> NoizeConfig {
         "off" | "none" => NoizeConfig::off(),
         "light" => NoizeConfig::light(),
         "gfw" | "aggressive" | "heavy" => NoizeConfig::gfw(),
+        "quiccdnjscloudflarecom" => NoizeConfig::quiccdnjscloudflarecom(),
         _ => NoizeConfig::firewall(),
     }
 }
@@ -218,11 +231,13 @@ mod tests {
         let light = from_profile("light");
         let balanced = from_profile("balanced");
         let aggressive = from_profile("aggressive");
+        let quiccdnjscloudflarecom = from_profile("quiccdnjscloudflarecom");
 
         assert!(!off.is_enabled());
         assert!(light.is_enabled());
         assert!(balanced.is_enabled());
         assert!(aggressive.is_enabled());
+        assert!(quiccdnjscloudflarecom.is_enabled());
 
         assert_ne!(light.jmax, balanced.jmax);
         assert_ne!(balanced.jmax, aggressive.jmax);

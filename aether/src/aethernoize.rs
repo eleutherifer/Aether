@@ -101,6 +101,25 @@ impl AetherNoizeConfig {
         }
     }
 
+    pub fn quiccdnjscloudflarecom() -> Self {
+        Self {
+            i1: Some("<b c80000000101710000405e4f70728a144555cf8ec47e77abdd211ce67e71ec910563b78b2916aed7f7784f28e7788db5130d39cff1c6221805622f66f7278c2b8081adffb1ea74f7a2ca35a23ed8a7aa6299045804b735f5493c1c87e5435fbd5922126e9434fbc0a6>".to_string()),
+            i2: Some("<b c80000000101710000405e4f70728a144555cf8ec47e77abdd211ce67e71ec910563b78b2916aed7f7784f28e7788db5130d39cff1c6221805622f66f7278c2b8081adffb1ea74f7a2ca35a23ed8a7aa6299045804b735f5493c1c87e5435fbd5922126e9434fbc0a6>".to_string()),
+            i3: None,
+            i4: None,
+            i5: None,
+            jc: 16,
+            jc_before_hs: 2,
+            jc_after_i1: 1,
+            jc_after_hs: 1,
+            jmin: 40,
+            jmax: 70,
+            junk_interval: Duration::from_millis(3),
+            handshake_delay: Duration::from_millis(5),
+            allow_zero_size: false,
+        }
+    }
+
     pub fn firewall() -> Self {
         Self {
             i1: Some("<b 0d0a0d0a><t><rc 24-44>".to_string()),
@@ -151,6 +170,7 @@ pub fn from_profile(name: &str) -> AetherNoizeConfig {
         "firewall" => AetherNoizeConfig::firewall(),
         "gfw" => AetherNoizeConfig::gfw(),
         "aggressive" | "heavy" => AetherNoizeConfig::aggressive(),
+        "quiccdnjscloudflarecom" => AetherNoizeConfig::quiccdnjscloudflarecom(),
         _ => AetherNoizeConfig::balanced(),
     }
 }
@@ -414,6 +434,7 @@ mod tests {
             from_profile("aggressive").jc,
             AetherNoizeConfig::aggressive().jc
         );
+        assert_eq!(from_profile("quiccdnjscloudflarecom").jc, AetherNoizeConfig::quiccdnjscloudflarecom().jc);
     }
 
     #[test]
